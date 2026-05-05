@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitAI Pro: AI-Powered Real-Time Exercise Monitoring Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="logo"><span class="logo-main">FIT</span><span class="logo-ai"></span><span class="logo-pro">PRO</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#tracker">Live tracker</a></li>
+    <li><a href="#tracker" class="nav-cta">Try Tracker →</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#how" onclick="toggleMobileMenu()">HOW IT WORKS</a>
+  <a href="#features" onclick="toggleMobileMenu()">FEATURES</a>
+  <a href="#tracker" onclick="toggleMobileMenu()">LIVE TRACKER</a>
+  <a href="#tracker" onclick="toggleMobileMenu()" style="color:var(--green);">TRY FREE →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-text">MOVE</div>
+  <div class="hero-tag">Real-time AI pose detection · No GPU required</div>
+  <h1>YOUR CAMERA.<br>YOUR COACH.<br><em>YOUR GAINS.</em></h1>
+  <p class="hero-sub">FitAI Pro uses computer vision to count your reps in real time, track every workout, and give you AI-powered coaching — all running locally in your browser. No hardware, no subscription.</p>
+  <div class="hero-actions">
+    <a href="#tracker" class="btn-primary">Open live tracker →</a>
+    <a href="#how" class="btn-ghost">See how it works</a>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item reveal"><div class="stat-num">11+</div><div class="stat-label">Exercises tracked</div></div>
+  <div class="stat-item reveal reveal-delay-1"><div class="stat-num">17</div><div class="stat-label">Pose keypoints</div></div>
+  <div class="stat-item reveal reveal-delay-2"><div class="stat-num">CPU</div><div class="stat-label">Runs in browser</div></div>
+  <div class="stat-item reveal reveal-delay-3"><div class="stat-num">0$</div><div class="stat-label">Forever free</div></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-eyebrow reveal">// How it works</div>
+  <h2 class="section-title reveal">FROM CAMERA<br>TO COACH</h2>
+  <div class="how-grid">
+    <div class="how-step reveal">
+      <div class="how-step-num">01</div>
+      <div class="how-step-icon">📷</div>
+      <h3>Grant camera access</h3>
+      <p>Open FitAI Pro, click "Start Camera" and allow access. Works with any webcam — built-in or external.</p>
+    </div>
+    <div class="how-step reveal reveal-delay-1">
+      <div class="how-step-num">02</div>
+      <div class="how-step-icon">🦴</div>
+      <h3>AI maps your skeleton</h3>
+      <p>MediaPipe Pose tracks 17 body keypoints in real time, drawing a live skeleton overlay as you move.</p>
+    </div>
+    <div class="how-step reveal">
+      <div class="how-step-num">03</div>
+      <div class="how-step-icon">📐</div>
+      <h3>Angles count your reps</h3>
+      <p>Joint angles are calculated every frame. When your movement crosses exercise thresholds, a rep is counted automatically.</p>
+    </div>
+    <div class="how-step reveal reveal-delay-1">
+      <div class="how-step-num">04</div>
+      <div class="how-step-icon">🤖</div>
+      <h3>AI coaches you</h3>
+      <p>Claude analyzes your session history, spots patterns, calls out imbalances, and plans your next workout intelligently.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="features-section">
+  <div class="section-eyebrow reveal">// Features</div>
+  <h2 class="section-title reveal">EVERYTHING<br>YOU NEED</h2>
+  <div class="features-layout">
+    <div class="features-left">
+      <p style="color:var(--text-muted);font-size:0.9rem;font-weight:300;line-height:1.7;margin-bottom:2rem;">Four core capabilities that work together. Each one earns its place.</p>
+      <div class="feature-list">
+        <div class="feature-item active" onclick="setFeature(0)"><div class="feature-item-dot"></div><span class="feature-item-title">Live pose detection</span></div>
+        <div class="feature-item" onclick="setFeature(1)"><div class="feature-item-dot"></div><span class="feature-item-title">Automatic rep counting</span></div>
+        <div class="feature-item" onclick="setFeature(2)"><div class="feature-item-dot"></div><span class="feature-item-title">Progress analytics</span></div>
+        <div class="feature-item" onclick="setFeature(3)"><div class="feature-item-dot"></div><span class="feature-item-title">AI workout coaching</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="feature-panel active" id="fp-0">
+        <div class="panel-header"><div class="panel-dot" style="background:#ff5f56"></div><div class="panel-dot" style="background:#ffbd2e"></div><div class="panel-dot" style="background:#27c93f"></div><span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);margin-left:0.5rem;">pose-detector.live</span></div>
+        <div class="panel-body">
+          <div style="background:#000;border-radius:4px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+            <svg width="100%" height="100%" viewBox="0 0 400 225" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="225" fill="#080808"/>
+              <!-- skeleton demo -->
+              <circle cx="200" cy="40" r="12" fill="none" stroke="#b5f23a" stroke-width="1.5"/>
+              <line x1="200" y1="52" x2="200" y2="100" stroke="#b5f23a" stroke-width="1.5"/>
+              <line x1="200" y1="65" x2="160" y2="90" stroke="#b5f23a" stroke-width="1.5"/>
+              <line x1="160" y1="90" x2="140" y2="120" stroke="#b5f23a" stroke-width="1.5"/>
+              <line x1="140" y1="120" x2="130" y2="150" stroke="#b5f23a" stroke-width="1.5"/>
+              <line x1="200" y1="65" x2="240" y2="90" stroke="#b5f23a" stroke-width="1.5"/>
+              <line x1="240" y1="90" x2="260" y2="120" stroke="#b5f23a" stroke-width="1.5"/>
+              <line x1="260" y1="120" x2="270" y2="150" stroke="#b5f23a" stroke-width="1.5"/>
+              <line x1="200" y1="100" x2="180" y2="150" stroke="#b5f23a" stroke-width="1.5"/>
+              <line x1="180" y1="150" x2="175" y2="200" stroke="#b5f23a" stroke-width="1.5"/>
+              <line x1="200" y1="100" x2="220" y2="150" stroke="#b5f23a" stroke-width="1.5"/>
+              <line x1="220" y1="150" x2="225" y2="200" stroke="#b5f23a" stroke-width="1.5"/>
+              <!-- keypoint dots -->
+              <circle cx="200" cy="40" r="4" fill="#b5f23a"/><circle cx="160" cy="90" r="4" fill="#b5f23a"/><circle cx="240" cy="90" r="4" fill="#b5f23a"/><circle cx="140" cy="120" r="4" fill="#b5f23a"/><circle cx="260" cy="120" r="4" fill="#b5f23a"/><circle cx="130" cy="150" r="4" fill="#b5f23a"/><circle cx="270" cy="150" r="4" fill="#b5f23a"/><circle cx="180" cy="150" r="4" fill="#b5f23a"/><circle cx="220" cy="150" r="4" fill="#b5f23a"/><circle cx="175" cy="200" r="4" fill="#b5f23a"/><circle cx="225" cy="200" r="4" fill="#b5f23a"/>
+              <!-- angle arc -->
+              <path d="M 260 120 A 20 20 0 0 1 240 90" stroke="rgba(181,242,58,0.4)" stroke-width="1" fill="none" stroke-dasharray="3 2"/>
+              <text x="265" y="108" fill="#b5f23a" font-size="9" font-family="monospace">142°</text>
+              <!-- status -->
+              <rect x="8" y="8" width="80" height="20" rx="2" fill="rgba(181,242,58,0.1)" stroke="rgba(181,242,58,0.3)" stroke-width="0.5"/>
+              <circle cx="18" cy="18" r="4" fill="#b5f23a"><animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/></circle>
+              <text x="27" y="22" fill="#b5f23a" font-size="8" font-family="monospace">LIVE · 30fps</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="feature-panel" id="fp-1">
+        <div class="panel-header"><div class="panel-dot" style="background:#ff5f56"></div><div class="panel-dot" style="background:#ffbd2e"></div><div class="panel-dot" style="background:#27c93f"></div><span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);margin-left:0.5rem;">rep-counter.engine</span></div>
+        <div class="panel-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="counter-card"><div class="counter-label">Push-ups</div><div class="counter-num" style="font-size:4rem;">12</div><div class="counter-stage" style="color:var(--green);">▼ DOWN</div></div>
+            <div class="counter-card"><div class="counter-label">Joint angle</div><div class="counter-num" style="font-size:4rem;">78°</div><div class="counter-stage">Elbow · avg</div></div>
+          </div>
+          <div style="margin-top:1rem;padding:1rem;background:var(--gray);border:1px solid var(--gray-border);border-radius:4px;font-size:0.82rem;color:var(--text-muted);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span>Up threshold</span><span style="color:var(--green);font-family:var(--font-mono);">160°</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Down threshold</span><span style="color:var(--green);font-family:var(--font-mono);">90°</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-panel" id="fp-2">
+        <div class="panel-header"><div class="panel-dot" style="background:#ff5f56"></div><div class="panel-dot" style="background:#ffbd2e"></div><div class="panel-dot" style="background:#27c93f"></div><span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);margin-left:0.5rem;">analytics.dashboard</span></div>
+        <div class="panel-body">
+          <div class="metrics-demo">
+            <div class="demo-metric"><div class="demo-metric-val">847</div><div class="demo-metric-label">Total reps</div></div>
+            <div class="demo-metric"><div class="demo-metric-val">5</div><div class="demo-metric-label">Sessions</div></div>
+            <div class="demo-metric"><div class="demo-metric-val">+18%</div><div class="demo-metric-label">vs last week</div></div>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);margin-bottom:6px;">Rep volume — last 7 days</div>
+          <div class="bar-demo">
+            <div class="bar" style="height:30%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:45%"></div><div class="bar" style="height:95%"></div><div class="bar" style="height:20%"></div><div class="bar" style="height:70%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-panel" id="fp-3">
+        <div class="panel-header"><div class="panel-dot" style="background:#ff5f56"></div><div class="panel-dot" style="background:#ffbd2e"></div><div class="panel-dot" style="background:#27c93f"></div><span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);margin-left:0.5rem;">ai-coach.chat</span></div>
+        <div class="panel-body">
+          <div class="chat-bubble user">Plan my week based on my history</div>
+          <div class="chat-bubble ai"><strong>Here's your plan:</strong><br><br>Mon — Push: 4×15 push-ups, 3×12 lateral raises<br>Tue — Legs: 4×12 squats, 3×15 knee raises<br>Wed — Rest or 20 min cardio<br>Thu — Pull: 3×12 bicep curls, 3×8 pull-ups<br>Fri — Full body circuit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISES MARQUEE -->
+<section>
+  <div class="section-eyebrow reveal">// Exercises</div>
+  <h2 class="section-title reveal">11 MOVEMENTS,<br><em style="color:var(--green);font-style:normal;">ALL COUNTED</em></h2>
+  <p class="reveal" style="color:var(--text-muted);font-size:0.9rem;font-weight:300;margin-top:1.5rem;max-width:500px;">Every exercise uses joint angle thresholds on your live skeleton. Add custom exercises via simple configuration — no coding needed.</p>
+  <div class="exercises-marquee">
+    <div class="exercises-track">
+      <div class="exercise-card"><span>🏋️</span>Squats</div><div class="exercise-card"><span>💪</span>Push-ups</div><div class="exercise-card"><span>🤸</span>Sit-ups</div><div class="exercise-card"><span>💪</span>Bicep Curls</div><div class="exercise-card"><span>🏋️</span>Lateral Raises</div><div class="exercise-card"><span>⬆️</span>Overhead Press</div><div class="exercise-card"><span>🦵</span>Leg Raises</div><div class="exercise-card"><span>🦵</span>Knee Raises</div><div class="exercise-card"><span>🦵</span>Knee Press</div><div class="exercise-card"><span>🤸</span>Crunches</div><div class="exercise-card"><span>🏋️</span>Pull-ups</div><div class="exercise-card"><span>✏️</span>Custom</div>
+      <div class="exercise-card"><span>🏋️</span>Squats</div><div class="exercise-card"><span>💪</span>Push-ups</div><div class="exercise-card"><span>🤸</span>Sit-ups</div><div class="exercise-card"><span>💪</span>Bicep Curls</div><div class="exercise-card"><span>🏋️</span>Lateral Raises</div><div class="exercise-card"><span>⬆️</span>Overhead Press</div><div class="exercise-card"><span>🦵</span>Leg Raises</div><div class="exercise-card"><span>🦵</span>Knee Raises</div><div class="exercise-card"><span>🦵</span>Knee Press</div><div class="exercise-card"><span>🤸</span>Crunches</div><div class="exercise-card"><span>🏋️</span>Pull-ups</div><div class="exercise-card"><span>✏️</span>Custom</div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY POINTS -->
+<section class="keypoints-section">
+  <div class="section-eyebrow reveal">// Why FitAI Pro</div>
+  <h2 class="section-title reveal">PRIVATE.<br>POWERFUL.<br>FREE.</h2>
+  <div class="kp-grid">
+    <div class="kp-cell reveal"><div class="kp-icon">🔒</div><h4>100% local</h4><p>Camera feed never leaves your device. All AI inference runs in your browser with no cloud uploads, ever.</p></div>
+    <div class="kp-cell reveal reveal-delay-1"><div class="kp-icon">⚡</div><h4>No GPU needed</h4><p>MediaPipe runs entirely on CPU inside your browser. Any laptop or phone works — no install required.</p></div>
+    <div class="kp-cell reveal reveal-delay-2"><div class="kp-icon">🤖</div><h4>AI-powered coach</h4><p>The AI coaching layer uses Claude to analyze your history and give genuinely useful, personalized advice.</p></div>
+    <div class="kp-cell reveal"><div class="kp-icon">📊</div><h4>Persistent tracking</h4><p>Workout history, goals, and rep counts save in your browser across sessions — no account needed.</p></div>
+    <div class="kp-cell reveal reveal-delay-1"><div class="kp-icon">🎯</div><h4>Goal tracking</h4><p>Set weekly or monthly rep/session goals in plain English. FitAI Pro updates them automatically as you train.</p></div>
+    <div class="kp-cell reveal reveal-delay-2"><div class="kp-icon">📱</div><h4>Works everywhere</h4><p>Runs in any modern browser on desktop or mobile. No app to download, no account to create.</p></div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section>
+  <div class="section-eyebrow reveal">// Under the hood</div>
+  <h2 class="section-title reveal">BUILT ON<br>REAL TOOLS</h2>
+  <div class="tech-grid">
+    <div class="tech-cell reveal"><div class="tech-name">MediaPipe</div><div class="tech-desc">Real-time pose estimation — 17 keypoints at 30fps in-browser</div></div>
+    <div class="tech-cell reveal reveal-delay-1"><div class="tech-name"> API</div><div class="tech-desc">AI coaching, natural language workout logging, insight analysis</div></div>
+    <div class="tech-cell reveal reveal-delay-2"><div class="tech-name">Canvas API</div><div class="tech-desc">Skeleton overlay rendering with joint angles drawn in real time</div></div>
+    <div class="tech-cell reveal reveal-delay-3"><div class="tech-name">Web Storage</div><div class="tech-desc">Persistent session data — workouts, goals, history, all local</div></div>
+    <div class="tech-cell reveal"><div class="tech-name">getUserMedia</div><div class="tech-desc">Browser camera API — no plugins, no installs, just permissions</div></div>
+    <div class="tech-cell reveal reveal-delay-1"><div class="tech-name">Chart.js</div><div class="tech-desc">Weekly volume visualization with dark-themed bar charts</div></div>
+    <div class="tech-cell reveal reveal-delay-2"><div class="tech-name">CSS Animations</div><div class="tech-desc">Scroll-triggered reveals, skeleton pulse, marquee — pure CSS</div></div>
+    <div class="tech-cell reveal reveal-delay-3"><div class="tech-name">Vanilla JS</div><div class="tech-desc">Zero framework dependencies — fast, portable, fully self-contained</div></div>
+  </div>
+</section>
+
+
+
+<!-- LIVE TRACKER -->
+<section class="tracker-section" id="tracker">
+  <div class="section-eyebrow reveal">// Live app</div>
+  <h2 class="section-title reveal">OPEN YOUR CAMERA.<br><em style="color:var(--green);font-style:normal;">START TRAINING.</em></h2>
+  <p class="reveal" style="color:var(--text-muted);font-size:0.9rem;font-weight:300;margin-top:1.5rem;max-width:500px;">The full FitAI Pro experience — real-time pose detection, automatic rep counting, AI coaching, workout history and goal tracking. Everything in one tab.</p>
+  <div class="tracker-wrapper reveal" style="margin-top:3rem;">
+    <div class="tracker-bar">
+      <div class="tracker-bar-dot" style="background:#ff5f56"></div>
+      <div class="tracker-bar-dot" style="background:#ffbd2e"></div>
+      <div class="tracker-bar-dot" style="background:#27c93f"></div>
+      <span class="tracker-bar-title">FitAI Pro — AI Fitness Tracker v1.0</span>
+    </div>
+    <div id="fitai-app">
+      <div class="app-tabs">
+        <button class="app-tab active" onclick="appTab('camera')">📷 Live Camera</button>
+        <button class="app-tab" onclick="appTab('log')">🤖 AI Coach</button>
+        <button class="app-tab" onclick="appTab('history')">📊 Progress</button>
+        <button class="app-tab" onclick="appTab('goals')">🎯 Goals</button>
+      </div>
+
+      <!-- CAMERA PANEL -->
+      <div class="app-panel active" id="ap-camera">
+        <div class="camera-layout">
+          <div>
+            <div class="camera-box" id="camera-box">
+              <video id="video-el" autoplay muted playsinline></video>
+              <canvas id="pose-canvas"></canvas>
+              <div class="camera-overlay" id="cam-overlay">
+                <div style="text-align:center;">
+                  <div style="font-family:var(--font-display);font-size:4rem;color:var(--green);line-height:1;margin-bottom:0.5rem;">📷</div>
+                  <div style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:0.5rem;">START TRAINING</div>
+                  <p class="cam-hint" style="margin-bottom:1.5rem;">Allow camera access to enable real-time pose detection</p>
+                  <button class="cam-start-btn" onclick="startCamera()">ACTIVATE CAMERA</button>
+                </div>
+              </div>
+            </div>
+            <div class="camera-controls">
+              <button class="ctrl-btn active" id="btn-camera-toggle" onclick="toggleCamera()" style="border-color:rgba(181,242,58,0.5);color:var(--green);">📷 Camera OFF</button>
+              <button class="ctrl-btn" id="btn-skeleton" onclick="toggleSkeleton()">🦴 Skeleton ON</button>
+              <button class="ctrl-btn" id="btn-angles" onclick="toggleAngles()">📐 Angles ON</button>
+              <button class="ctrl-btn" id="btn-mirror" onclick="toggleMirror()">🪞 Mirror</button>
+            </div>
+          </div>
+          <div class="rep-panel">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+                <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;">Status</span>
+                <span class="status-badge off" id="cam-status"><span class="status-dot"></span>Inactive</span>
+              </div>
+            </div>
+            <div class="exercise-selector">
+              <label>Exercise</label>
+              <select id="exercise-select" onchange="changeExercise()">
+                <option value="bicep_curl">Bicep Curls</option>
+                <option value="pushup">Push-ups</option>
+                <option value="squat">Squats</option>
+                <option value="situp">Sit-ups</option>
+                <option value="side_raise">Side Raises</option>
+                <option value="lateral_raise">Lateral Raises</option>
+                <option value="overhead_press">Overhead Press</option>
+                <option value="shoulder_press">Shoulder Press</option>
+                <option value="leg_raise">Leg Raises</option>
+                <option value="knee_raise">Knee Raises</option>
+                <option value="pullup">Pull-ups</option>
+                <option value="crunch">Crunches</option>
+              </select>
+            </div>
+            <div class="counter-card">
+              <div class="counter-label">Reps</div>
+              <div class="counter-num" id="rep-count">0</div>
+              <div class="counter-stage" id="rep-stage">—</div>
+            </div>
+            <div class="angle-card">
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem;">Joint Angles</div>
+              <div class="angle-row"><span class="angle-key">Left</span><span class="angle-val" id="angle-left">—</span></div>
+              <div class="angle-row"><span class="angle-key">Right</span><span class="angle-val" id="angle-right">—</span></div>
+              <div class="angle-row"><span class="angle-key">Average</span><span class="angle-val" id="angle-avg">—</span></div>
+            </div>
+            <!-- EXERCISE INFO CARD -->
+            <div id="exercise-info-card" style="background:var(--gray);border:1px solid var(--gray-border);border-radius:4px;padding:1rem 1.25rem;font-size:0.82rem;line-height:1.6;">
+              <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--green);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.6rem;" id="info-title">Push-ups</div>
+              <div style="color:var(--text-muted);margin-bottom:0.75rem;" id="info-how"></div>
+              <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.4rem;">Benefits</div>
+              <div id="info-benefits" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
+            </div>
+            <button class="reset-btn" onclick="resetCounter()">↺ Reset counter</button>
+            <button class="reset-btn" onclick="saveSession()" style="border-color:rgba(181,242,58,0.3);color:var(--green);">💾 Save session</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI COACH PANEL -->
+      <div class="app-panel" id="ap-log">
+        <!-- AI Coach powered by built-in API — no key needed -->
+        <div style="background:rgba(181,242,58,0.07);border:1px solid rgba(181,242,58,0.25);border-radius:6px;padding:0.65rem 1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.6rem;">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s ease infinite;flex-shrink:0;"></span>
+          <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--green);text-transform:uppercase;letter-spacing:0.1em;">AI Coach ready — no API key required</span>
+        </div>
+        <div class="ailog-layout">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem;">AI Coach</div>
+            <div class="chat-area" id="gg-chat">
+              <div class="msg ai">Hey! I'm your AI fitness coach. Tell me about your workout, ask for a plan, or say "how am I doing?" to get insights on your progress.</div>
+            </div>
+            <div class="input-row">
+              <input type="text" id="gg-input" placeholder="Log a workout or ask your coach..." onkeydown="if(event.key==='Enter')ggSend()"/>
+              <button onclick="ggSend()">Send ↗</button>
+            </div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem;">Today's session</div>
+            <div class="stat-grid-app" style="grid-template-columns:1fr 1fr;margin-bottom:1rem;">
+              <div class="stat-cell"><div class="stat-cell-val" id="ai-reps">0</div><div class="stat-cell-label">Camera reps</div></div>
+              <div class="stat-cell"><div class="stat-cell-val" id="ai-ex">—</div><div class="stat-cell-label">Exercise</div></div>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem;">Quick log</div>
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <button class="ctrl-btn" onclick="quickLog('3 sets of 15 push-ups')">+ 3×15 Push-ups</button>
+              <button class="ctrl-btn" onclick="quickLog('4 sets of 12 squats')">+ 4×12 Squats</button>
+              <button class="ctrl-btn" onclick="quickLog('3 sets of 10 bicep curls')">+ 3×10 Bicep Curls</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HISTORY PANEL -->
+      <div class="app-panel" id="ap-history">
+        <div class="stat-grid-app">
+          <div class="stat-cell"><div class="stat-cell-val" id="h-total">0</div><div class="stat-cell-label">Total sessions</div></div>
+          <div class="stat-cell"><div class="stat-cell-val" id="h-week">0</div><div class="stat-cell-label">This week</div></div>
+          <div class="stat-cell"><div class="stat-cell-val" id="h-reps">0</div><div class="stat-cell-label">Total reps</div></div>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem;">Weekly volume</div>
+        <div style="height:140px;margin-bottom:1.5rem;"><canvas id="vol-chart"></canvas></div>
+        <div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem;">Recent sessions</div>
+        <div class="history-list" id="h-list"><div style="text-align:center;padding:2rem;color:var(--text-muted);font-size:0.88rem;">No sessions yet. Start training!</div></div>
+      </div>
+
+      <!-- GOALS PANEL -->
+      <div class="app-panel" id="ap-goals">
+        <div class="goals-layout">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem;">Your goals</div>
+            <div id="g-list"><div style="text-align:center;padding:2rem;color:var(--text-muted);font-size:0.88rem;">No goals yet. Add one!</div></div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem;">Set a new goal</div>
+            <div class="input-row" style="margin-bottom:1rem;">
+              <input type="text" id="g-input" placeholder='e.g. "100 push-ups per week"' onkeydown="if(event.key==='Enter')setGoal()"/>
+              <button onclick="setGoal()">Set ↗</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.5rem;">
+              <button class="ctrl-btn" onclick="document.getElementById('g-input').value='200 push-ups per week'">200 push-ups / week</button>
+              <button class="ctrl-btn" onclick="document.getElementById('g-input').value='5 sessions per week'">5 sessions / week</button>
+              <button class="ctrl-btn" onclick="document.getElementById('g-input').value='500 squats per month'">500 squats / month</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg-circle"></div>
+  <div class="section-eyebrow reveal" style="text-align:center;">// Get started</div>
+  <h2 class="section-title reveal">STOP COUNTING<br><em style="color:var(--green);font-style:normal;">MANUALLY.</em></h2>
+  <p class="reveal">Let AI handle the reps. You focus on the lift.</p>
+  <div class="cta-group reveal">
+    <a href="#tracker" class="btn-primary">Open FitAI Pro →</a>
+    <a href="#how" class="btn-ghost">Learn more</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 FitAI Pro. All rights reserved. Built with MediaPipe</span>
+  <ul class="footer-links">
+    <li><a href="#tracker">Launch app</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+  </ul>
+</footer>
+
+<!-- MEDIAPIPE — pinned to stable versions -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</body>
+</html>
